@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="USELESS™ — The World's Most Useless Company. Making Nothing Worth Everything. An interactive 3D luxury showcase for objects nobody actually needs."
+    />
+    <meta name="theme-color" content="#111110" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg" />
+    <title>USELESS™ — Making Nothing Worth Everything</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('useless_theme');
+          var theme =
+            saved === 'day' || saved === 'night'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'day'
+                : 'night';
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.classList.toggle('dark', theme === 'night');
+          root.classList.toggle('light', theme === 'day');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'day' ? '#F2EFE6' : '#111110');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    style="margin:0;"
+    class="antialiased selection:bg-[var(--selection-bg)] selection:text-[var(--selection-fg)]"
+  >
+    <div id="root"></div>
+
+    <!-- Fallback launcher shown ONLY if raw uncompiled index.html is opened on a static server (e.g. VS Code Live Server :5500) without Vite -->
+    <div
+      id="useless-static-fallback"
+      style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:#111110;color:#F2EFE6;font-family:system-ui,-apple-system,sans-serif;text-align:center;"
+    >
+      <div style="max-width:520px;border:1px solid rgba(185,154,103,0.35);background:#191917;border-radius:24px;padding:32px;">
+        <p style="font-family:monospace;font-size:11px;letter-spacing:0.24em;color:#C4E84A;margin:0 0 10px;">USELESS™ RUNTIME NOTICE</p>
+        <h2 style="margin:0 0 12px;font-size:28px;color:#F2EFE6;">Vite Build Required For Root Entry</h2>
+        <p style="font-size:14px;line-height:1.6;color:rgba(242,239,230,0.75);margin:0 0 22px;">
+          You opened the uncompiled source <code>index.html</code> on a static server. Launch the compiled production app or open the Vite server:
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+          <a href="./dist/index.html#/" style="background:#C4E84A;color:#111110;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;font-size:14px;">Launch Built App (./dist/)</a>
+          <a href="http://127.0.0.1:5179/#/" style="border:1px solid rgba(169,173,176,0.3);color:#F2EFE6;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;font-size:14px;">Open Vite Preview (:5179)</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.setTimeout(function () {
+        if (window.__USELESS_MOUNTED__) return;
+        var isDist = window.location.pathname.indexOf('/dist/') !== -1;
+        if (!isDist) {
+          var hashSuffix = window.location.hash || '#/';
+          fetch('./dist/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                window.location.replace('./dist/index.html' + hashSuffix);
+              } else {
+                var el = document.getElementById('useless-static-fallback');
+                if (el) el.style.display = 'flex';
+              }
+            })
+            .catch(function () {
+              var el = document.getElementById('useless-static-fallback');
+              if (el) el.style.display = 'flex';
+            });
+        }
+      }, 900);
+    </script>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
